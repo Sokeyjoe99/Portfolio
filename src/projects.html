@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Restrictive CSP as required by security.md and docs/requirements.md (NFR-4). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+
+  <title>Sokey - Projects</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Styles: CSS custom properties from tokens.css, layout from styles.css -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header with navigation (FR-2) -->
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="Sokey portfolio home">Sokey</a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-list" id="main-nav">
+        <li><a href="index.html" class="nav-link data-page" data-page="index.html">Home</a></li>
+        <li><a href="about.html" class="nav-link data-page" data-page="about.html">About Me</a></li>
+        <li><a href="gear.html" class="nav-link data-page" data-page="gear.html">Gear &amp; Tools</a></li>
+        <li><a href="projects.html" class="nav-link data-page" data-page="projects.html" aria-current="page">Projects</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile menu button (hidden on desktop, shown via media query; behavior in js/nav.js) -->
+    <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-controls="main-nav" aria-expanded="false">Menu</button>
+  </header>
+
+  <!-- Main content (FR-6, FR-7: Projects page with filtering) -->
+  <main id="main-content">
+    <div class="page-container">
+      <section class="projects-header"><h1>Projects</h1>
+        <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="Infrastructure" aria-pressed="false">Infrastructure</button>
+          <button type="button" class="filter-btn" data-filter="Software" aria-pressed="false">Software</button>
+          <button type="button" class="filter-btn" data-filter="Security" aria-pressed="false">Security</button>
+        </div>
+      </section>
+      <section class="projects-grid">
+        <!-- Project 3: Web Application Vulnerability Assessment -->
+        <article class="project-card category-Security" data-category="Security"><div class="card-title">Web Application Vulnerability Assessment</div><div class="card-description">Assessment of a deliberately vulnerable course web app, run in an isolated VM. Part I covered SQL injection and cross-site scripting; Part II covers CSRF, broken access control, DOM-based XSS and clickjacking.</div><div class="card-tags" aria-label="Technologies"><span class="tag">Parrot OS</span><span class="tag">Tomcat</span></div><div class="card-status" aria-label="Status: Coursework">Coursework</div></article>
+
+        <!-- Project 4: Local AI experiments -->
+        <article class="project-card category-Software" data-category="Software"><div class="card-title">Local AI experiments</div><div class="card-description">Running local language models on a personal desktop and testing agentic coding tools, with attention to sandboxing and security.</div><div class="card-tags" aria-label="Technologies"><span class="tag">Ollama</span><span class="tag">Qwen models</span><span class="tag">Cline</span></div><div class="card-status" aria-label="Status: Ongoing">Ongoing</div></article>
+
+        <article class="project-card category-Infrastructure" data-category="Infrastructure"><div class="card-title">Homelab</div><div class="card-description">Self-hosted lab on a small Ubuntu Server machine running a multi-container Docker Compose stack (game servers, a Discord bot, a backup container) behind a UniFi router with segmented VLANs. WireGuard VPN for remote access. Work so far includes DNS/DNSSEC and TLS labs.</div><div class="card-tags" aria-label="Technologies"><span class="tag">Ubuntu Server</span><span class="tag">Docker Compose</span><span class="tag">WireGuard</span><span class="tag">Portainer</span><span class="tag">UniFi</span><span class="tag">LXD</span><span class="tag">BIND9</span></div><div class="card-status" aria-label="Status: Ongoing">Ongoing</div></article>
+        <article class="project-card category-Software" data-category="Software"><div class="card-title">TabVault</div><div class="card-description">Browser tab management tool: a Manifest V3 Chrome/Brave extension with a Flask backend and local web UI. Features include saving and loading workspaces, per-tab metadata, multi-select and bulk actions, duplicate detection, and groups.</div><div class="card-tags" aria-label="Technologies"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Flask</span></div><div class="card-status" aria-label="Status: Completed">Completed</div></article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer with navigation repeat (FR-2, docs/ui-design.md) -->
+  <footer class="site-footer"><nav aria-label="Footer navigation"><ul class="footer-nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="gear.html">Gear &amp; Tools</a></li><li><a href="projects.html">Projects</a></li></ul></nav>
+    <p class="footer-copy">&copy; <span id="current-year"></span> Sokey</p>
+    <!-- Contact section (FR-8) -->
+    <section class="contact-section"><h2>Contact</h2><div class="card"><div class="card-description">
+          <p><strong>Email:</strong> <a href="mailto:TODO">[TODO: email address]</a></p>
+          <p><strong>GitHub:</strong> <span class="todo-placeholder">[TODO: GitHub profile URL]</span></p>
+          <p><strong>LinkedIn:</strong> <span class="todo-placeholder">[TODO: LinkedIn URL]</span></p>
+          <p><strong>Location:</strong> <span class="todo-placeholder">[TODO: location]</span></p>
+        </div></div></section>
+  </footer>
+  <!-- Navigation, mobile menu, and footer year (FR-2) -->
+  <!-- Projects filtering handled in js/projects.js -->
+  <script src="js/nav.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

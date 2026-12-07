@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Restrictive CSP as required by security.md and docs/requirements.md (NFR-4). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+
+  <title>Sokey - Gear & Tools</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Styles: CSS custom properties from tokens.css, layout from styles.css -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header with navigation (FR-2) -->
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="Sokey portfolio home">Sokey</a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-list" id="main-nav">
+        <li>
+          <a href="index.html" class="nav-link data-page" data-page="index.html">Home</a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-link data-page" data-page="about.html">About Me</a>
+        </li>
+        <li>
+          <a href="gear.html" class="nav-link data-page" data-page="gear.html" aria-current="page">Gear &amp; Tools</a>
+        </li>
+        <li>
+          <a href="projects.html" class="nav-link data-page" data-page="projects.html">Projects</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile menu button (hidden on desktop, shown via media query; behavior in js/nav.js) -->
+    <button type="button" class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-controls="main-nav"
+            aria-expanded="false">
+      Menu
+    </button>
+  </header>
+
+  <!-- Main content (FR-5: Gear and Tools) -->
+  <main id="main-content">
+    <div class="page-container">
+
+      <section class="gear-section">
+        <h1>Gear &amp; Tools</h1>
+      </section>
+
+      <!-- Hardware section -->
+      <section class="gear-category">
+        <h2>Hardware</h2>
+
+        <div class="card-list">
+          <article class="tool-card">
+            <div class="tool-title">Lenovo ThinkCentre M93 Tiny</div>
+            <div class="tool-description">Always-on lab server running Ubuntu Server.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Minisforum MS-A2 Miniature workstation</div>
+            <div class="tool-description">VMs via Proxmox hypervisor for testing and development.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">UniFi Dream Router 7</div>
+            <div class="tool-description">Network router with VLAN segmentation for lab isolation.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Windows Desktop</div>
+            <div class="tool-description">Main workstation for development and daily tasks.</div>
+          </article>
+
+          <div class="todo-placeholder">[TODO: monitor, peripherals, 3D printer model]</div>
+        </div>
+      </section>
+
+      <!-- Software section -->
+      <section class="gear-category">
+        <h2>Software and Platforms</h2>
+
+        <div class="card-list">
+          <article class="tool-card">
+            <div class="tool-title">Docker &amp; Docker Compose</div>
+            <div class="tool-description">Containerization for homelab services including game servers, Discord bot, and backup containers.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Portainer</div>
+            <div class="tool-description">Web-based container management interface for the Docker stack.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">WireGuard (wg-easy)</div>
+            <div class="tool-description">VPN setup for secure remote access to the homelab.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">LXD</div>
+            <div class="tool-description">Linux container management for isolated testing environments.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Ubuntu Server</div>
+            <div class="tool-description">Primary operating system for the homelab infrastructure.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Parrot OS (VM)</div>
+            <div class="tool-description">Security-focused distribution used for vulnerability assessment coursework.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Git/GitHub</div>
+            <div class="tool-description">Version control for project management and code hosting.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">VS Code</div>
+            <div class="tool-description">Primary code editor with extensions for development workflows.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Ollama &amp; Qwen models</div>
+            <div class="tool-description">Local language models running on personal desktop.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-title">Cline</div>
+            <div class="tool-description">AI coding agent for development assistance.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Currently exploring / planned section -->
+      <section class="gear-category">
+        <h2>Currently Exploring / Planned</h2>
+
+        <div class="card-list">
+          <article class="tool-card project-status">
+            <div class="tool-title">Terraform &amp; Ansible</div>
+            <div class="tool-description">Infrastructure as Code tools for provisioning and automating infrastructure. Planned for implementation.</div>
+          </article>
+
+          <article class="tool-card project-status">
+            <div class="tool-title">Nginx Proxy Manager with Let's Encrypt</div>
+            <div class="tool-description">For internal HTTPS management and certificate automation. Planned for the homelab stack.</div>
+          </article>
+
+          <article class="tool-card project-status">
+            <div class="tool-title">Dedicated Linux Machine for Local AI</div>
+            <div class="tool-description">A separate Linux machine planned specifically for running local AI workloads. Not yet acquired.</div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer with navigation repeat (FR-2, docs/ui-design.md) -->
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="gear.html">Gear &amp; Tools</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+    <p class="footer-copy">&copy; <span id="current-year"></span> Sokey</p>
+
+    <!-- Contact section (FR-8) -->
+    <section class="contact-section">
+      <h2>Contact</h2>
+      
+      <div class="card">
+        <div class="card-description">
+          <p><strong>Email:</strong> <a href="mailto:TODO">[TODO: email address]</a></p>
+          
+          <p><strong>GitHub:</strong> <span class="todo-placeholder">[TODO: GitHub profile URL]</span></p>
+          
+          <p><strong>LinkedIn:</strong> <span class="todo-placeholder">[TODO: LinkedIn URL]</span></p>
+
+          <p><strong>Location:</strong> <span class="todo-placeholder">[TODO: location]</span></p>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <!-- Navigation, mobile menu, and footer year (FR-2) -->
+  <script src="js/nav.js"></script>
+
+</body>
+</html>
