@@ -1,0 +1,32 @@
+/* CSS Custom Properties (Design Tokens) */
+/* Source: docs/ui-design.md section 3 - Color palette, typography, spacing, shape */
+
+:root {
+  color-scheme: dark;
+
+  /* Background surfaces */
+  --color-bg: #0b0c10;
+  --color-surface-1: #111318;
+  --color-surface-2: #181b22;
+  --color-surface-3: #1e2130;
+  --color-surface-hover: #2a2f42;
+
+  /* Accent and interactive colors */
+  --color-accent: #4f8ef7;
+  --color-accent-hover: #7eb8f7;
+  --color-slate-muted: #5a6080;
+  --color-border: #3a4060;
+
+  /* Text colors */
+  --color-text: #e8eaf0;
+  --color-text-secondary: #b2b7c5;
+  --color-text-muted: #9299aa;
+
+  /* Corner radius values */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Content max-width for desktop layouts */
+  --content-max-width: 1200px;
+}

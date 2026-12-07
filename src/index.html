@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Restrictive CSP as required by docs/CLAUDE.md and docs/requirements.md -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  
+  <title>Sokey - Home</title>
+  
+  <!-- Styles: CSS custom properties from tokens.css, layout from styles.css -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Header with navigation (FR-2) -->
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="Sokey portfolio home">Sokey</a>
+    
+    <nav role="navigation" aria-label="Main navigation">
+      <ul class="nav-list" id="main-nav">
+        <li>
+          <a href="index.html" class="nav-link" data-page="index.html" 
+             aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-link" data-page="about.html">About Me</a>
+        </li>
+        <li>
+          <a href="gear.html" class="nav-link" data-page="gear.html">Gear &amp; Tools</a>
+        </li>
+        <li>
+          <a href="projects.html" class="nav-link" data-page="projects.html">Projects</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Mobile menu button (hidden on desktop, shown via media query) -->
+    <button type="button" class="mobile-menu-btn" 
+            aria-label="Toggle navigation menu"
+            aria-controls="main-nav"
+            aria-expanded="false">
+      Menu
+    </button>
+  </header>
+
+  <!-- Main content (FR-3: Home page structure) -->
+  <main id="main-content">
+    <div class="page-container">
+      
+      <!-- Hero section with owner's name, roles, and summary -->
+      <section class="hero">
+        <h1>Sokey</h1>
+        
+        <!-- Headline placeholder: TODO from docs/content.md -->
+        <p class="todo-placeholder">[TODO: headline]</p>
+        
+        <!-- Target roles: Platform Engineer, Infrastructure Engineer, DevOps Engineer [approved] -->
+        <p><strong>Target roles:</strong> Platform Engineer, Infrastructure Engineer, DevOps Engineer</p>
+        
+        <!-- Focus: operating and maintaining internal infrastructure [approved] -->
+        <p><strong>Focus:</strong> Operating and maintaining internal infrastructure</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer with navigation repeat (FR-2, docs/ui-design.md) -->
+  <footer class="site-footer">
+    <nav role="navigation" aria-label="Footer navigation">
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="gear.html">Gear &amp; Tools</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+    <p style="margin-top: 16px; font-size: 13px;">
+      &copy; <span id="current-year"></span> Sokey
+    </p>
+  </footer>
+
+  <!-- Navigation highlighter script (FR-2) -->
+  <script src="js/nav.js"></script>
+  
+  <!-- Set current year in footer -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
