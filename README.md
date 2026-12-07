@@ -43,9 +43,10 @@ The project uses multiple tools with separate responsibilities, in this order:
 | Stage | Tool | Role |
 |---|---|---|
 | Planning, requirements, context files | Claude | Drafted the project plan, requirements, personas, user stories, and the context files (`CLAUDE.md`, `architecture.md`, `security.md`) |
-| Initial creation | Local model (_TODO: model + runner, e.g. via Ollama_) | Generates the first version of the site from the specs, keeping early iteration free and offline |
+| Design brief | GPT (_TODO: exact model_) | Produced the detailed UI/UX brief (`docs/ui-design.md`: colors, themes, layouts, no-fabrication reminders); held back for the review pass because of its size |
+| Initial creation | Local model (_TODO: model + runner_) | Generates the first version in two staged prompts (`docs/prompts/`): scaffold and Home, then remaining pages. Reads only the requirements and content source |
 | Refinement | Claude | Reviews and refines the local model's output: code quality, structure, bugs, accessibility, security |
-| Design finalization and testing | GPT (_TODO: exact model_) | Finalizes UI/UX design and produces and verifies the testing approach |
+| Design finalization and testing | GPT (_TODO: exact model_) | Applies the full design brief to the site and finalizes the testing approach |
 
 _TODO: add per-interaction detail and screenshot references as work proceeds (see `docs/AI-LOG.md`)._
 
@@ -72,8 +73,10 @@ _TODO:_
 | [CLAUDE.md](CLAUDE.md) | Instructions and context given to AI coding agents |
 | [architecture.md](architecture.md) | System architecture and technical decisions |
 | [security.md](security.md) | Security considerations and requirements |
-| [docs/plan.md](docs/plan.md) | Project plan: purpose, scope, constraints, assumptions |
+| [docs/plan.md](docs/plan.md) | Project plan: purpose, scope, constraints, assumptions, AI workflow milestones |
 | [docs/requirements.md](docs/requirements.md) | Functional/non-functional requirements, personas, user stories |
+| [docs/content.md](docs/content.md) | Approved source of all site content; guards against AI-fabricated claims |
+| [docs/prompts/](docs/prompts/) | The staged prompts given to the local model (read list, task, logging rules) |
 | [docs/ui-design.md](docs/ui-design.md) | UI/UX plan and design decisions |
 | [docs/testing.md](docs/testing.md) | Testing strategy and results |
 | [docs/AI-LOG.md](docs/AI-LOG.md) | Running log of AI interactions, mistakes, and corrections |
@@ -83,7 +86,7 @@ _TODO:_
 
 ```
 /src            the website
-/docs           plan, requirements, design, testing, AI log
+/docs           plan, requirements, content source, prompts, design, testing, AI log
 /screenshots    prompt and app screenshots (see naming convention in docs/AI-LOG.md)
 run.bat         local launcher (Windows)
 ```

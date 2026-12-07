@@ -17,7 +17,12 @@ A personal portfolio website for a networking/systems administration student tar
 5. **Follow `security.md`.** No secrets, no inline event handlers, no `eval`, sanitize anything that touches the DOM from variable data.
 6. **Accessibility baseline.** Semantic HTML, alt text, visible focus states, sufficient contrast, keyboard-navigable, responsive.
 7. **Be honest about uncertainty.** If you are unsure an API or approach works, say so and suggest how to verify it.
-8. **Do not touch** `/screenshots` or `docs/AI-LOG.md` (human-maintained evidence).
+8. **Logging.** When a prompt asks you to, you may APPEND one new entry to `docs/AI-LOG.md` using its template. Fill only the factual fields (phase, tool and model, goal, files changed) and write `TODO (owner)` for Verdict, My action, and Prompt improvement. Never edit or delete existing log entries. Never touch `/screenshots`; those are human-maintained evidence.
+9. **Content source.** `docs/content.md` is the only source of facts for the site. Treat `[candidate]` items as draft copy without embellishing; show `TODO` items as visible placeholders. Obey its "Do NOT publish" list.
+10. **Read order and context budget.** Read only the files a prompt names. `docs/ui-design.md` is a large design brief reserved for the design-refinement pass; do not read it unless a prompt tells you to.
+
+## Page set
+`index.html` (Home), `about.html`, `gear.html`, `projects.html`. Header, nav and footer markup is intentionally duplicated on every page (no build step, no JS includes).
 
 ## Code style
 - Readable over clever; comment non-obvious decisions.
