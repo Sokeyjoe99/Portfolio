@@ -1,40 +1,17 @@
 # Personal Portfolio (AI-Assisted Software Engineering Final Project)
 
-> Status: **Drafting / planning phase.** Sections marked _TODO_ are completed as the project progresses.
-
 ## 1. Project Overview
 
-- **Project name:** _TODO_
+- **Project name:** AI-Assisted Software Development Final Project and Personal Portfolio
 - **Purpose:** A personal portfolio site presenting my background, projects, and skills, aimed at Platform / Infrastructure / DevOps Engineer roles. It also serves as the graded final project for the AI-Assisted Software Engineering course.
-- **Main features:** _TODO (finalize after requirements phase)_
+- **Main features:** Includes a home page, about me with information about myself, gear and tools displaying the hardware I've used, and a projects page explaining the work I've done. 
 
 ## 2. Architecture Summary
 
 _TODO. See [architecture.md](architecture.md) for the full write-up._
 
 - Planned stack (to be confirmed in planning): static HTML/CSS/JavaScript in `/src`, no backend.
-- No public hosting is planned; the site is viewed locally (see below).
-
-## Running the Site Locally
-
-Requirements: Python 3 on PATH (the `python` command or the `py` launcher).
-
-**Windows:** double-click `run.bat` in the repo root, or from a terminal:
-
-```bat
-run.bat          :: serves on http://localhost:8000
-run.bat 9000     :: serves on a custom port
-```
-
-The script serves the `src/` folder on `127.0.0.1` only (not exposed to your network) and opens your default browser. Press `Ctrl+C` in the terminal to stop it.
-
-**Other platforms:**
-
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1 --directory src
-```
-
-Then open http://localhost:8000.
+- No public hosting; the site is viewed locally by opening `src/index.html` in a browser.
 
 ## 3. AI Models and Tools Used
 
@@ -43,10 +20,10 @@ The project uses multiple tools with separate responsibilities, in this order:
 | Stage | Tool | Role |
 |---|---|---|
 | Planning, requirements, context files | Claude | Drafted the project plan, requirements, personas, user stories, and the context files (`CLAUDE.md`, `architecture.md`, `security.md`) |
-| Design brief | GPT (_TODO: exact model_) | Produced the detailed UI/UX brief (`docs/ui-design.md`: colors, themes, layouts, no-fabrication reminders); held back for the review pass because of its size |
-| Initial creation | Local model (_TODO: model + runner_) | Generates the first version in two staged prompts (`docs/prompts/`): scaffold and Home, then remaining pages. Reads only the requirements and content source |
+| Design brief | GPT-6 | Produced the detailed UI/UX brief (`docs/ui-design.md`: colors, themes, layouts, no-fabrication reminders); used as the design source of truth in the first build |
+| Initial creation | Local model (qwen3.5 9b) | Generates the first version in two staged prompts (`docs/prompts/`): scaffold and Home, then remaining pages. Works from the requirements, content source, and design brief |
 | Refinement | Claude | Reviews and refines the local model's output: code quality, structure, bugs, accessibility, security |
-| Design finalization and testing | GPT (_TODO: exact model_) | Applies the full design brief to the site and finalizes the testing approach |
+| Design finalization and testing | GPT-6 | Reviews and finalizes the design applied in the first build, and finalizes the testing approach |
 
 _TODO: add per-interaction detail and screenshot references as work proceeds (see `docs/AI-LOG.md`)._
 

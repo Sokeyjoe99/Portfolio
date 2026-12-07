@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Restrictive CSP as required by security.md and docs/requirements.md (NFR-4). -->
+  <!-- Restrictive CSP as required by security.md and docs/requirements.md (NFR-4).
+       No inline scripts or inline styles are allowed, so all JS/CSS live in separate files. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 
   <title>Sokey - About Me</title>
@@ -22,16 +23,16 @@
     <nav aria-label="Main navigation">
       <ul class="nav-list" id="main-nav">
         <li>
-          <a href="index.html" class="nav-link data-page" data-page="index.html">Home</a>
+          <a href="index.html" class="nav-link" data-page="index.html">Home</a>
         </li>
         <li>
-          <a href="about.html" class="nav-link data-page" data-page="about.html" aria-current="page">About Me</a>
+          <a href="about.html" class="nav-link" data-page="about.html" aria-current="page">About Me</a>
         </li>
         <li>
-          <a href="gear.html" class="nav-link data-page" data-page="gear.html">Gear &amp; Tools</a>
+          <a href="gear.html" class="nav-link" data-page="gear.html">Gear &amp; Tools</a>
         </li>
         <li>
-          <a href="projects.html" class="nav-link data-page" data-page="projects.html">Projects</a>
+          <a href="projects.html" class="nav-link" data-page="projects.html">Projects</a>
         </li>
       </ul>
     </nav>
@@ -61,8 +62,8 @@
         <h2>Currently Learning</h2>
 
         <div class="card">
-          <div class="card-title">Infrastructure as Code</div>
-          <div class="card-description">Studying Terraform and Ansible for infrastructure provisioning and automation.</div>
+          <h3 class="card-title">Infrastructure as Code</h3>
+          <p class="card-description">Terraform and Ansible.</p>
         </div>
       </section>
 
@@ -70,34 +71,33 @@
         <h2>Interests</h2>
 
         <div class="card">
-          <div class="card-title">Self-hosting</div>
-          <div class="card-description">Building and maintaining a homelab with Docker Compose, WireGuard, and other containerization technologies.</div>
+          <h3 class="card-title">Self-hosting</h3>
+          <p class="card-description">Running a self-hosted homelab on Ubuntu Server with Docker Compose and WireGuard.</p>
         </div>
 
         <div class="card">
-          <div class="card-title">3D Printing</div>
-          <div class="card-description">Exploring additive manufacturing for custom parts and prototypes.</div>
+          <h3 class="card-title">3D Printing</h3>
+          <p class="card-description">Printing models for custom hardware designs.</p>
         </div>
 
         <div class="card">
-          <div class="card-title">Local AI Experiments</div>
-          <div class="card-description">Running local language models and testing agentic coding tools with attention to sandboxing and security.</div>
+          <h3 class="card-title">Local AI Experiments</h3>
+          <p class="card-description">Running local language models and testing agentic coding tools with attention to sandboxing and security.</p>
         </div>
       </section>
 
       <section class="about-section">
-        <h2>To Do</h2>
+        <h2>Education</h2>
 
-        <!-- TODO: graduation date, school name (only if owner wants them public), certifications -->
-        <div class="todo-placeholder">[TODO: graduation date]</div>
-        <div class="todo-placeholder">[TODO: school name]</div>
-        <div class="todo-placeholder">[TODO: certifications]</div>
+        <!-- TODO from docs/content.md: graduation date, school name (only if owner wants them public), certifications -->
+        <div><strong>School:</strong> University of North Carolina at Charlotte</div>
+        <div><strong>Graduation:</strong> May 2027</div>
       </section>
 
     </div>
   </main>
 
-  <!-- Footer with navigation repeat (FR-2, docs/ui-design.md) -->
+  <!-- Footer with navigation repeat and contact section (FR-2, FR-8) -->
   <footer class="site-footer">
     <nav aria-label="Footer navigation">
       <ul class="footer-nav">
@@ -107,24 +107,19 @@
         <li><a href="projects.html">Projects</a></li>
       </ul>
     </nav>
-    <p class="footer-copy">&copy; <span id="current-year"></span> Sokey</p>
 
-    <!-- Contact section (FR-8) -->
     <section class="contact-section">
       <h2>Contact</h2>
-      
       <div class="card">
         <div class="card-description">
-          <p><strong>Email:</strong> <a href="mailto:TODO">[TODO: email address]</a></p>
-          
-          <p><strong>GitHub:</strong> <span class="todo-placeholder">[TODO: GitHub profile URL]</span></p>
-          
-          <p><strong>LinkedIn:</strong> <span class="todo-placeholder">[TODO: LinkedIn URL]</span></p>
-
-          <p><strong>Location:</strong> <span class="todo-placeholder">[TODO: location]</span></p>
+          <p><strong>Email:</strong> npanther@charlotte.edu</p>
+          <p><strong>GitHub:</strong> https://github.com/Sokeyjoe99/Portfolio</p>
+          <p><strong>Location:</strong> Charlotte, NC</p>
         </div>
       </div>
     </section>
+
+    <p class="footer-copy">&copy; <span id="current-year"></span> Sokey</p>
   </footer>
 
   <!-- Navigation, mobile menu, and footer year (FR-2) -->
