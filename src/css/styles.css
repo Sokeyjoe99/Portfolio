@@ -1,10 +1,10 @@
 /* Layout and Components */
 /* Source: docs/ui-design.md section 4 (visual style) and 5 (components) */
-/* All styles use only variables defined in tokens.css */
+/* All colors, radii and shadows come from variables defined in tokens.css */
 
 /* Reset and base */
 *, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: hidden; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -16,6 +16,12 @@ body {
   flex-direction: column;
 }
 
+/* Respect reduced-motion preference (ui-design.md section 5) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
 /* Typography */
 h1, h2 { margin: 0; line-height: 1.25; color: var(--color-text); font-weight: 600; }
 h1 { font-size: clamp(32px, 5vw, 48px); margin-bottom: 0.5em; }
@@ -25,7 +31,7 @@ a { color: var(--color-accent); text-decoration: underline; text-underline-offse
 a:hover, a:focus-visible { color: var(--color-accent-hover); text-decoration: underline; }
 
 /* Page container */
-.page-container { width: 100%; max-width: var(--content-max-width); margin: 0 auto; padding: 24px; flex: 1; }
+.page-container { width: 100%; max-width: var(--content-max-width); margin: 0 auto; padding: 24px; }
 
 /* Header */
 .site-header {
@@ -43,17 +49,16 @@ a:hover, a:focus-visible { color: var(--color-accent-hover); text-decoration: un
 .nav-list { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .nav-link { display: inline-flex; align-items: center; padding: 8px 12px; color: var(--color-text-secondary); text-decoration: none; border-radius: var(--radius-sm); font-size: 14px; min-height: 40px; }
 .nav-link:hover { background-color: var(--color-surface-hover); color: var(--color-text); }
+.nav-link:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
 
-/* Active page indicator */
-.nav-link[aria-current="page"] { background-color: var(--color-accent); color: #0b0c10; font-weight: 600; text-decoration: none; }
-.nav-link:focus-visible, .nav-link:hover { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
+/* Active page indicator (filled background AND bold weight, so not color alone) */
+.nav-link[aria-current="page"] { background-color: var(--color-accent); color: var(--color-on-accent); font-weight: 600; text-decoration: none; }
 
-/* Mobile menu button */
-.mobile-menu-btn { display: none; background: none; border: 1px solid var(--color-border); color: var(--color-text); padding: 8px; border-radius: var(--radius-sm); cursor: pointer; }
+/* Mobile menu button (shown only in the mobile media query below) */
+.mobile-menu-btn { display: none; background: none; border: 1px solid var(--color-border); color: var(--color-text); padding: 8px 12px; min-height: 44px; min-width: 44px; border-radius: var(--radius-sm); cursor: pointer; }
 
-/* Main content */
-main { min-height: calc(100vh - 200px); }
-
+/* Main content grows to push the footer down */
+main { flex: 1; }
 
 /* Card component */
 .card {
@@ -63,7 +68,7 @@ main { min-height: calc(100vh - 200px); }
   border: 1px solid var(--color-border);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover { border-color: var(--color-slate-muted); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+.card:hover { border-color: var(--color-slate-muted); box-shadow: var(--shadow-card); }
 .card:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 4px; }
 
 /* Card headings and descriptions */
@@ -91,7 +96,7 @@ main { min-height: calc(100vh - 200px); }
 }
 .btn:active { transform: translateY(1px); }
 
-.btn-primary { background-color: var(--color-accent); color: #0b0c10; }
+.btn-primary { background-color: var(--color-accent); color: var(--color-on-accent); }
 .btn-primary:hover:not(:disabled) { background-color: var(--color-accent-hover); }
 .btn-primary:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
 
@@ -115,18 +120,22 @@ main { min-height: calc(100vh - 200px); }
 .hero { margin-bottom: 32px; }
 .hero h1 { margin-bottom: 0.5em; }
 .hero p { color: var(--color-text-secondary); font-size: 18px; max-width: 65ch; }
+
 /* Section and footer */
 .section { background-color: var(--color-surface-2); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; border: 1px solid var(--color-border); }
 .site-footer { background-color: var(--color-surface-1); border-top: 1px solid var(--color-border); padding: 24px; text-align: center; }
 .site-footer a { color: var(--color-accent); text-decoration: underline; }
+/* Footer nav and copyright (moved here from inline styles; the CSP blocks inline styles) */
+.footer-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+.footer-copy { margin: 16px 0 0; font-size: 13px; color: var(--color-text-secondary); }
 
 /* Responsive breakpoints from ui-design.md */
 
-/* Large mobile / small tablet: 600-767px */
+/* Mobile and small tablet: below 768px (hamburger menu) */
 @media (max-width: 767px) {
   .page-container { padding: 16px; }
   .site-header { padding: 12px 16px; }
-  .mobile-menu-btn { display: inline-flex; }
+  .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
 
   .nav-list {
     position: absolute;
@@ -134,15 +143,15 @@ main { min-height: calc(100vh - 200px); }
     left: 0;
     right: 0;
     background-color: var(--color-surface-1);
+    border-bottom: 1px solid var(--color-border);
     flex-direction: column;
     gap: 0;
     display: none;
   }
 
   .nav-list.open { display: flex; }
-  .nav-link { width: 100%; justify-content: stretch; padding: 12px 16px; }
+  .nav-link { width: 100%; padding: 12px 16px; min-height: 44px; border-radius: 0; }
   .hero p { font-size: 16px; }
-  .card { padding: 16px; }
 }
 
 /* Tablet: 768-1023px */
@@ -150,13 +159,8 @@ main { min-height: calc(100vh - 200px); }
   .page-container { padding: 20px; }
 }
 
-/* Desktop: 1024px+ */
+/* Desktop: 1024px+ (container is capped by --content-max-width) */
 @media (min-width: 1024px) {
   .page-container { padding: 24px; }
   .site-header { padding: 16px 24px; }
-}
-
-/* Wide desktop: 1280px+ */
-@media (min-width: 1280px) {
-  .page-container { max-width: calc(50vw - 48px); }
 }

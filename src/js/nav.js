@@ -1,36 +1,59 @@
 /**
- * Navigation Highlighter
- * 
- * Marks the current page link with aria-current="page" based on the current
- * file name extracted from the window location path.
- * 
- * Usage: Place this script at the end of each HTML file. The script will
- * automatically determine the current page and update the navigation.
- * 
- * Source: docs/requirements.md FR-2 (navigation indicates current page)
+ * Navigation and shared page behavior
+ *
+ * 1. Marks the current page link with aria-current="page" based on the file name.
+ * 2. Toggles the mobile menu (button + aria-expanded + Escape to close).
+ * 3. Writes the current year into the footer (done here, not inline, because
+ *    the page CSP blocks inline scripts).
+ *
+ * Usage: include at the end of each HTML file with <script src="js/nav.js">.
+ * Source: docs/requirements.md FR-2 (navigation indicates current page), US-9
  */
 
-(function() {
+(function () {
   'use strict';
 
-  // Get the current pathname (e.g., "/index.html")
-  const currentPath = window.location.pathname;
-  
-  // Extract just the filename without path and query string
-  const currentFileName = currentPath.split('/').pop().split('?')[0];
+  // --- 1. Current page marker -------------------------------------------
+  // "/" (what run.bat opens) has an empty file name; treat it as the Home page.
+  var currentFileName = window.location.pathname.split('/').pop() || 'index.html';
 
-  // Find all nav links that point to HTML files in the src directory
-  const navLinks = document.querySelectorAll('.nav-link[data-page]');
-
-  navLinks.forEach(function(link) {
-    var target = link.getAttribute('data-page');
-    
-    // Remove aria-current if it doesn't match the current page
-    if (target === currentFileName) {
+  document.querySelectorAll('.nav-link[data-page]').forEach(function (link) {
+    if (link.getAttribute('data-page') === currentFileName) {
       link.setAttribute('aria-current', 'page');
     } else {
       link.removeAttribute('aria-current');
     }
   });
 
+  // --- 2. Mobile menu -----------------------------------------------------
+  var menuButton = document.querySelector('.mobile-menu-btn');
+  var menuList = document.getElementById('main-nav');
+
+  if (menuButton && menuList) {
+    var setOpen = function (open) {
+      menuList.classList.toggle('open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+
+    menuButton.addEventListener('click', function () {
+      setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Escape closes the menu and returns focus to the button.
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuList.classList.contains('open')) {
+        setOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    // Reset state when the viewport grows to the desktop layout.
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
+      if (event.matches) { setOpen(false); }
+    });
+  }
+
+  // --- 3. Footer year -----------------------------------------------------
+  var yearEl = document.getElementById('current-year');
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
 })();

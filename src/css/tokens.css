@@ -21,11 +21,16 @@
   --color-text: #e8eaf0;
   --color-text-secondary: #b2b7c5;
   --color-text-muted: #9299aa;
+  /* Text on top of accent-colored backgrounds (6.1:1 contrast on --color-accent) */
+  --color-on-accent: #0b0c10;
 
   /* Corner radius values */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+
+  /* Elevation */
+  --shadow-card: 0 4px 8px rgba(0, 0, 0, 0.3);
 
   /* Content max-width for desktop layouts */
   --content-max-width: 1200px;
